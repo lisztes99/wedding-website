@@ -1,6 +1,6 @@
 const weddingDate = new Date("2027-08-04T16:00:00");
 
-const API_URL = "IDE_JON_A_WEB_APP_URL";
+const API_URL = "https://script.google.com/macros/s/AKfycbzCizz5w5ULB8FzCgCwbvc7-zYiC4Xc-zpHos2LwpdCQz3KvxpLjFwo77fM9qCYrTsG/exec";
 
 function updateCountdown() {
   const now = new Date();
