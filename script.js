@@ -35,7 +35,7 @@ const programList = document.getElementById("programList");
 
 const programs = {
 A: {
-  title: "Délelőtti program",
+  title: "Családi program",
   schedule: [
     {
       day: "2027. augusztus 4. – szerda",
