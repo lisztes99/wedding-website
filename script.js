@@ -1,4 +1,6 @@
-const weddingDate = new Date("2027-08-04T11:00:00");
+const weddingDate = new Date("2027-08-04T16:00:00");
+
+const API_URL = "IDE_JON_A_WEB_APP_URL";
 
 function updateCountdown() {
   const now = new Date();
@@ -26,8 +28,34 @@ updateCountdown();
 
 const codeForm = document.getElementById("codeForm");
 const codeMessage = document.getElementById("codeMessage");
+const programResult = document.getElementById("programResult");
+const guestName = document.getElementById("guestName");
+const programTitle = document.getElementById("programTitle");
+const programList = document.getElementById("programList");
 
-codeForm.addEventListener("submit", function (event) {
+const programs = {
+  A: {
+    title: "Délelőtti program",
+    schedule: [
+      { time: "11:00", text: "Érkezés és köszöntés" },
+      { time: "12:00", text: "Ceremónia" },
+      { time: "13:00", text: "Fogadás és fotózkodás" },
+      { time: "14:00", text: "Vacsora" },
+      { time: "16:00", text: "Torta és tánc" }
+    ]
+  },
+  B: {
+    title: "Esti program",
+    schedule: [
+      { time: "17:30", text: "Érkezés" },
+      { time: "18:00", text: "Ceremónia" },
+      { time: "19:00", text: "Vacsora" },
+      { time: "21:00", text: "Buli" }
+    ]
+  }
+};
+
+codeForm.addEventListener("submit", async function (event) {
   event.preventDefault();
 
   const code = document
@@ -41,6 +69,59 @@ codeForm.addEventListener("submit", function (event) {
     return;
   }
 
-  codeMessage.textContent =
-    `A kódod: ${code}. A következő lépésben ezt már a Google Sheetshez kapcsoljuk.`;
+  codeMessage.textContent = "Ellenőrizzük a kódot...";
+  programResult.hidden = true;
+
+  try {
+    const response = await fetch(
+      `${API_URL}?code=${encodeURIComponent(code)}`
+    );
+
+    const guest = await response.json();
+
+    if (!guest.found) {
+      codeMessage.textContent =
+        "Nem találtuk ezt a kódot. Kérlek, ellenőrizd a meghívón.";
+      return;
+    }
+
+    showProgram(guest);
+    codeMessage.textContent = "";
+  } catch (error) {
+    codeMessage.textContent =
+      "Valami hiba történt. Kérlek, próbáld újra később.";
+    console.error(error);
+  }
 });
+
+function showProgram(guest) {
+  const program = programs[guest.program];
+
+  if (!program) {
+    codeMessage.textContent =
+      "Ehhez a vendéghez nincs program beállítva.";
+    return;
+  }
+
+  guestName.textContent = guest.name;
+  programTitle.textContent = program.title;
+
+  programList.innerHTML = "";
+
+  program.schedule.forEach(function (item) {
+    const li = document.createElement("li");
+
+    const time = document.createElement("span");
+    time.className = "time";
+    time.textContent = item.time;
+
+    const text = document.createElement("span");
+    text.textContent = item.text;
+
+    li.appendChild(time);
+    li.appendChild(text);
+    programList.appendChild(li);
+  });
+
+  programResult.hidden = false;
+}
