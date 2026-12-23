@@ -120,22 +120,36 @@ function showProgram(guest) {
 
   guestName.textContent = guest.name;
   programTitle.textContent = program.title;
-
   programList.innerHTML = "";
 
-  program.schedule.forEach(function (item) {
-    const li = document.createElement("li");
+  program.schedule.forEach(function (dayBlock) {
+    const dayItem = document.createElement("li");
+    dayItem.className = "program-day";
 
-    const time = document.createElement("span");
-    time.className = "time";
-    time.textContent = item.time;
+    const dayTitle = document.createElement("h3");
+    dayTitle.textContent = dayBlock.day;
 
-    const text = document.createElement("span");
-    text.textContent = item.text;
+    const dayList = document.createElement("ul");
+    dayList.className = "program-day-list";
 
-    li.appendChild(time);
-    li.appendChild(text);
-    programList.appendChild(li);
+    dayBlock.items.forEach(function (item) {
+      const li = document.createElement("li");
+
+      const time = document.createElement("span");
+      time.className = "time";
+      time.textContent = item.time;
+
+      const text = document.createElement("span");
+      text.textContent = item.text;
+
+      li.appendChild(time);
+      li.appendChild(text);
+      dayList.appendChild(li);
+    });
+
+    dayItem.appendChild(dayTitle);
+    dayItem.appendChild(dayList);
+    programList.appendChild(dayItem);
   });
 
   programResult.hidden = false;
