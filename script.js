@@ -156,11 +156,44 @@ function showProgram(guest, code) {
     programList.appendChild(dayItem);
   });
 
+  const form = document.getElementById("rsvpForm");
+  const notice = document.getElementById("rsvpExisting");
+  const submitButton = form.querySelector("button[type='submit']");
+
   document.getElementById("rsvpCode").value = code;
   document.getElementById("rsvpName").value = guest.name;
-  document.getElementById("rsvpForm").action = API_URL;
-  document.getElementById("rsvpForm").hidden = false;
+  form.action = API_URL;
+  form.target = "rsvpTarget";
+  form.hidden = false;
   document.getElementById("rsvpThanks").hidden = true;
+
+  if (guest.rsvp) {
+    document.getElementById("attending").value = guest.rsvp.attending || "";
+    document.getElementById("guests").value = guest.rsvp.guests || 1;
+    document.getElementById("allergies").value = guest.rsvp.allergies || "";
+    document.getElementById("message").value = guest.rsvp.message || "";
+    document.getElementById("nextDay").value = guest.rsvp.nextDay || "";
+
+    if (notice) {
+      notice.textContent =
+        "Már küldtél visszajelzést. Ha szeretnéd, itt módosíthatod.";
+      notice.hidden = false;
+    }
+
+    submitButton.textContent = "Módosítás mentése";
+  } else {
+    document.getElementById("attending").value = "";
+    document.getElementById("guests").value = 1;
+    document.getElementById("allergies").value = "";
+    document.getElementById("message").value = "";
+    document.getElementById("nextDay").value = "";
+
+    if (notice) {
+      notice.hidden = true;
+    }
+
+    submitButton.textContent = "RSVP elküldése";
+  }
 
   const nextDayWrap = document.getElementById("nextDayWrap");
   nextDayWrap.hidden = guest.program !== "B";
