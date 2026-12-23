@@ -1,1 +1,54 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gergő & Anna – Esküvő</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
+  <header class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">Összeházasodunk</p>
+      <h1>Gergő & Anna</h1>
+      <p class="date">2027. június 20. • Debrecen</p>
+      <p id="countdown" class="countdown"></p>
+      <a href="#rsvp" class="button">RSVP</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="rsvp" class="section">
+      <h2>Részvételi visszajelzés</h2>
+      <p>Add meg a meghívón található kódot.</p>
+
+      <form id="codeForm" class="form">
+        <label for="guestCode">Meghívó kódja</label>
+        <input
+          type="text"
+          id="guestCode"
+          name="guestCode"
+          placeholder="Pl. A7K2M9"
+          autocomplete="off"
+          required
+        >
+        <button type="submit">Tovább</button>
+      </form>
+
+      <p id="codeMessage" class="message"></p>
+    </section>
+
+    <section class="section">
+      <h2>Információk</h2>
+      <p>Hamarosan feltöltjük a helyszín, a program és a dress code részleteit.</p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Gergő & Anna • 2027</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
