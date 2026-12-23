@@ -1,4 +1,4 @@
-const weddingDate = new Date("2027-06-20T16:00:00");
+const weddingDate = new Date("2027-08-04T11:00:00");
 
 function updateCountdown() {
   const now = new Date();
