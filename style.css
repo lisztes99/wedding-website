@@ -176,3 +176,33 @@ button:hover {
   font-size: 0.9rem;
   color: #6b6b6b;
 }
+.program-day {
+  display: block;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #eee7dc;
+}
+
+.program-day h3 {
+  font-size: 1.1rem;
+  font-weight: 400;
+  margin-bottom: 1rem;
+  color: #3f5646;
+}
+
+.program-day-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.program-day-list li {
+  display: flex;
+  gap: 1rem;
+}
+
+.program-day-list .time {
+  min-width: 70px;
+  font-weight: bold;
+  color: #3f5646;
+}
