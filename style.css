@@ -129,3 +129,50 @@ button:hover {
   font-size: 0.85rem;
   color: #6b6b6b;
 }
+.program-result {
+  margin-top: 2.5rem;
+  padding: 2rem;
+  background: #fff;
+  border: 1px solid #e2dbcf;
+}
+
+.program-result[hidden] {
+  display: none;
+}
+
+.program-greeting {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.program-result h2 {
+  font-size: 1.8rem;
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+}
+
+.program-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.program-list li {
+  display: flex;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #eee7dc;
+}
+
+.program-list .time {
+  min-width: 70px;
+  font-weight: bold;
+  color: #3f5646;
+}
+
+.program-note {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: #6b6b6b;
+}
