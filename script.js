@@ -197,7 +197,3 @@ if (rsvpFrame) {
     rsvpThanks.hidden = false;
   });
 }
-  rsvpSubmitted = false;
-  rsvpForm.hidden = true;
-  rsvpThanks.hidden = false;
-});
