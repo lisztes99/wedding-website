@@ -48,7 +48,7 @@ A: {
       ]
     }
   ]
-}
+},
 B: {
   title: "Baráti program",
   schedule: [
