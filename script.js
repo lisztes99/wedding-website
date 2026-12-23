@@ -3,7 +3,7 @@ const API_URL = "https://script.google.com/macros/s/AKfycbzCizz5w5ULB8FzCgCwbvc7
 
 const programs = {
   A: {
-    title: "Délelőtti program",
+    title: "Családi program",
     schedule: [
       {
         day: "2027. augusztus 4. – szerda",
@@ -18,7 +18,7 @@ const programs = {
     ]
   },
   B: {
-    title: "Esti program",
+    title: "Baráti program",
     schedule: [
       {
         day: "2027. augusztus 4. – szerda",
