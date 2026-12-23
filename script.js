@@ -34,16 +34,21 @@ const programTitle = document.getElementById("programTitle");
 const programList = document.getElementById("programList");
 
 const programs = {
-  A: {
-    title: "Családi program",
-    schedule: [
-      { time: "11:00", text: "Érkezés és köszöntés" },
-      { time: "12:00", text: "Ceremónia" },
-      { time: "13:00", text: "Fogadás és fotózkodás" },
-      { time: "14:00", text: "Vacsora" },
-      { time: "16:00", text: "Torta és tánc" }
-    ]
-  },
+A: {
+  title: "Délelőtti program",
+  schedule: [
+    {
+      day: "2027. augusztus 4. – szerda",
+      items: [
+        { time: "11:00", text: "Érkezés és köszöntés" },
+        { time: "12:00", text: "Ceremónia" },
+        { time: "13:00", text: "Fogadás és fotózkodás" },
+        { time: "14:00", text: "Vacsora" },
+        { time: "16:00", text: "Torta és tánc" }
+      ]
+    }
+  ]
+}
 B: {
   title: "Baráti program",
   schedule: [
