@@ -100,7 +100,7 @@ codeForm.addEventListener("submit", async function (event) {
       return;
     }
 
-    showProgram(guest);
+showProgram(guest, code);
     codeMessage.textContent = "";
   } catch (error) {
     codeMessage.textContent =
@@ -151,6 +151,56 @@ function showProgram(guest) {
     dayItem.appendChild(dayList);
     programList.appendChild(dayItem);
   });
+function showProgram(guest, code) {
+  const program = programs[guest.program];
+
+  if (!program) {
+    codeMessage.textContent =
+      "Ehhez a vendéghez nincs program beállítva.";
+    return;
+  }
+
+  guestName.textContent = guest.name;
+  programTitle.textContent = program.title;
+  programList.innerHTML = "";
+
+  program.schedule.forEach(function (dayBlock) {
+    // ... a meglévő napkártyás kód ...
+  });
+
+  document.getElementById("rsvpCode").value = code;
+  document.getElementById("rsvpName").value = guest.name;
+  document.getElementById("rsvpForm").action = API_URL;
+  document.getElementById("rsvpForm").hidden = false;
+  document.getElementById("rsvpThanks").hidden = true;
+
+  const nextDayWrap = document.getElementById("nextDayWrap");
+  nextDayWrap.hidden = guest.program !== "B";
 
   programResult.hidden = false;
 }
+const rsvpForm = document.getElementById("rsvpForm");
+const rsvpThanks = document.getElementById("rsvpThanks");
+const rsvpFrame = document.getElementById("rsvpTarget");
+
+let rsvpSubmitted = false;
+
+rsvpForm.addEventListener("submit", function (event) {
+  const attending = document.getElementById("attending").value;
+
+  if (!attending) {
+    event.preventDefault();
+    alert("Kérlek, válaszd ki, hogy részt veszel-e.");
+    return;
+  }
+
+  rsvpSubmitted = true;
+});
+
+rsvpFrame.addEventListener("load", function () {
+  if (!rsvpSubmitted) return;
+
+  rsvpSubmitted = false;
+  rsvpForm.hidden = true;
+  rsvpThanks.hidden = false;
+});
