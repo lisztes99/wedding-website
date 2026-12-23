@@ -35,7 +35,7 @@ const programList = document.getElementById("programList");
 
 const programs = {
   A: {
-    title: "Délelőtti program",
+    title: "Családi program",
     schedule: [
       { time: "11:00", text: "Érkezés és köszöntés" },
       { time: "12:00", text: "Ceremónia" },
@@ -44,15 +44,25 @@ const programs = {
       { time: "16:00", text: "Torta és tánc" }
     ]
   },
-  B: {
-    title: "Esti program",
-    schedule: [
-      { time: "17:30", text: "Érkezés" },
-      { time: "18:00", text: "Ceremónia" },
-      { time: "19:00", text: "Vacsora" },
-      { time: "21:00", text: "Buli" }
-    ]
-  }
+B: {
+  title: "Baráti program",
+  schedule: [
+    {
+      day: "2027. augusztus 4. – szerda",
+      items: [
+        { time: "11:00", text: "Érkezés" },
+        { time: "12:00", text: "Ceremónia" },
+      ]
+    },
+    {
+      day: "2027. augusztus 7. – szombat",
+      items: [
+        { time: "19:00", text: "Vacsora" },
+        { time: "21:00", text: "Buli" }
+      ]
+    }
+  ]
+}
 };
 
 codeForm.addEventListener("submit", async function (event) {
