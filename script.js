@@ -375,6 +375,7 @@ async function uploadSelectedPhotos() {
 
   let done = 0;
   let failed = 0;
+  let lastError = "";
 
   for (let i = 0; i < files.length; i++) {
     const file = files[i];
@@ -423,6 +424,7 @@ async function uploadSelectedPhotos() {
       done++;
     } catch (err) {
       failed++;
+      lastError = err.message || String(err);
       console.error("Feltöltési hiba:", file.name, err);
     }
 
@@ -438,7 +440,7 @@ async function uploadSelectedPhotos() {
   } else {
     status.textContent =
       `${done} kép feltöltve, ${failed} kép nem sikerült. ` +
-      "Próbáld újra a sikertelen képekkel.";
+      (lastError ? `Hiba: ${lastError}` : "Próbáld újra.");
   }
 }
 
