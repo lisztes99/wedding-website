@@ -12,18 +12,19 @@ body {
 }
 
 .hero {
-  min-height: 100vh;
+  min-height: 80vh;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 2rem;
-  background:
-    linear-gradient(rgba(30, 40, 32, 0.45), rgba(30, 40, 32, 0.45)),
-    url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80");
+
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)),
+    url("images/hero.jpeg");
+
   background-size: cover;
   background-position: center;
-  color: #fff;
+  background-repeat: no-repeat;
 }
 
 .hero-content {
