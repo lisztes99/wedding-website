@@ -318,3 +318,128 @@ async function compressPhoto(file) {
       function (blob) {
         if (blob) resolve(blob);
         else reject(new Error("A kép feldolgozása nem sikerült."));
+      },
+      "image/jpeg",
+      PHOTO_QUALITY
+    );
+  });
+}
+
+function blobToBase64(blob) {
+  return new Promise(function (resolve, reject) {
+    const reader = new FileReader();
+
+    reader.onload = function () {
+      const result = String(reader.result || "");
+      resolve(result.split(",")[1] || "");
+    };
+
+    reader.onerror = function () {
+      reject(new Error("A kép beolvasása nem sikerült."));
+    };
+
+    reader.readAsDataURL(blob);
+  });
+}
+
+async function uploadSelectedPhotos() {
+  const input = document.getElementById("photoInput");
+  const button = document.getElementById("uploadButton");
+  const progress = document.getElementById("uploadProgress");
+  const status = document.getElementById("uploadStatus");
+
+  const files = Array.from(input.files || []);
+
+  if (!files.length) {
+    status.textContent = "Először válassz ki legalább egy képet.";
+    return;
+  }
+
+  if (files.length > PHOTO_MAX_FILES) {
+    status.textContent =
+      `Legfeljebb ${PHOTO_MAX_FILES} kép tölthető fel egyszerre.`;
+    return;
+  }
+
+  const code = document.getElementById("rsvpCode").value.trim().toUpperCase();
+  const name = document.getElementById("rsvpName").value.trim();
+
+  if (!code) {
+    status.textContent = "Hiányzó vendégkód. Töltsd újra az oldalt.";
+    return;
+  }
+
+  button.disabled = true;
+  progress.hidden = false;
+  progress.value = 0;
+
+  let done = 0;
+  let failed = 0;
+
+  for (let i = 0; i < files.length; i++) {
+    const file = files[i];
+
+    try {
+      status.textContent =
+        `Feltöltés: ${i + 1}/${files.length} – ${file.name}`;
+
+      const blob = await compressPhoto(file);
+      const base64 = await blobToBase64(blob);
+
+      const payload = {
+        action: "uploadPhoto",
+        code: code,
+        name: name,
+        filename: file.name.replace(/\.[^.]+$/, "") + ".jpg",
+        mimeType: "image/jpeg",
+        data: base64
+      };
+
+      const response = await fetch(API_URL, {
+        method: "POST",
+        headers: {
+          "Content-Type": "text/plain;charset=utf-8"
+        },
+        body: JSON.stringify(payload),
+        redirect: "follow"
+      });
+
+      const text = await response.text();
+      let result;
+
+      try {
+        result = JSON.parse(text);
+      } catch (err) {
+        throw new Error(
+          "A szerver nem megfelelő választ adott. " +
+          "Ellenőrizd az Apps Script deployt."
+        );
+      }
+
+      if (!result.success) {
+        throw new Error(result.message || "Ismeretlen hiba.");
+      }
+
+      done++;
+    } catch (err) {
+      failed++;
+      console.error("Feltöltési hiba:", file.name, err);
+    }
+
+    progress.value = Math.round(((i + 1) / files.length) * 100);
+  }
+
+  button.disabled = false;
+
+  if (failed === 0) {
+    status.textContent = `Kész! ${done} kép sikeresen feltöltve.`;
+    input.value = "";
+    document.getElementById("photoPreview").innerHTML = "";
+  } else {
+    status.textContent =
+      `${done} kép feltöltve, ${failed} kép nem sikerült. ` +
+      "Próbáld újra a sikertelen képekkel.";
+  }
+}
+
+initPhotoUpload();
