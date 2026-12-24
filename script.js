@@ -40,6 +40,10 @@ const programs = {
   }
 };
 
+const PHOTO_MAX_FILES = 10;
+const PHOTO_MAX_DIMENSION = 1600;
+const PHOTO_QUALITY = 0.8;
+
 const countdownElement = document.getElementById("countdown");
 
 function updateCountdown() {
@@ -198,6 +202,26 @@ function showProgram(guest, code) {
   const nextDayWrap = document.getElementById("nextDayWrap");
   nextDayWrap.hidden = guest.program !== "B";
 
+  const photoUpload = document.getElementById("photoUpload");
+  const photoInput = document.getElementById("photoInput");
+  const photoPreview = document.getElementById("photoPreview");
+  const uploadStatus = document.getElementById("uploadStatus");
+  const uploadProgress = document.getElementById("uploadProgress");
+  const uploadButton = document.getElementById("uploadButton");
+
+  if (photoUpload) {
+    photoUpload.hidden = false;
+
+    if (photoInput) photoInput.value = "";
+    if (photoPreview) photoPreview.innerHTML = "";
+    if (uploadStatus) uploadStatus.textContent = "";
+    if (uploadProgress) {
+      uploadProgress.hidden = true;
+      uploadProgress.value = 0;
+    }
+    if (uploadButton) uploadButton.disabled = false;
+  }
+
   programResult.hidden = false;
 }
 
@@ -230,3 +254,67 @@ if (rsvpFrame) {
     rsvpThanks.hidden = false;
   });
 }
+
+let photoUploadReady = false;
+
+function initPhotoUpload() {
+  if (photoUploadReady) return;
+  photoUploadReady = true;
+
+  const input = document.getElementById("photoInput");
+  const button = document.getElementById("uploadButton");
+
+  if (!input || !button) return;
+
+  input.addEventListener("change", renderPhotoPreview);
+  button.addEventListener("click", uploadSelectedPhotos);
+}
+
+function renderPhotoPreview() {
+  const input = document.getElementById("photoInput");
+  const wrap = document.getElementById("photoPreview");
+  if (!input || !wrap) return;
+
+  wrap.innerHTML = "";
+
+  const files = Array.from(input.files || []).slice(0, PHOTO_MAX_FILES);
+
+  files.forEach(function (file) {
+    const img = document.createElement("img");
+    img.src = URL.createObjectURL(file);
+    img.alt = file.name;
+    img.loading = "lazy";
+    wrap.appendChild(img);
+  });
+}
+
+async function compressPhoto(file) {
+  let bitmap;
+
+  try {
+    bitmap = await createImageBitmap(file);
+  } catch (err) {
+    throw new Error(
+      "Ezt a képformátumot a böngésző nem tudja feldolgozni. " +
+      "Kérjük, JPEG formátumban töltsd fel."
+    );
+  }
+
+  const scale = Math.min(
+    1,
+    PHOTO_MAX_DIMENSION / Math.max(bitmap.width, bitmap.height)
+  );
+
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+
+  return new Promise(function (resolve, reject) {
+    canvas.toBlob(
+      function (blob) {
+        if (blob) resolve(blob);
+        else reject(new Error("A kép feldolgozása nem sikerült."));
